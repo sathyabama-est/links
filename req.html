@@ -6,7 +6,7 @@ const db=getFirestore(initializeApp(config));const reload=document.getElementByI
 document.getElementById('select').onclick=()=>{result.focus();result.select()};
 reload.onclick=async()=>{reload.disabled=true;reload.textContent='Reloading...';status.textContent='Loading the current note...';fallback.style.display='none';
 try{const snap=await getDoc(doc(db,'sharedNotes','my-notes'));if(!snap.exists()){status.textContent='408 Request Timeout. The shared note does not exist yet.';return}const text=String(snap.data().content??'');if(!text){status.textContent='408 Request Timeout. The shared note is empty.';return}
-result.value=text;try{await navigator.clipboard.writeText(text);status.textContent='408 Request Timeout. Entire note copied to clipboard ('+text.length+' characters).'}catch(e){fallback.style.display='block';status.textContent='408 Request Timeout. Clipboard permission blocked automatic copy.'}}
+result.value=text;try{await navigator.clipboard.writeText(text);status.textContent='408 Request Timeout. Failed to load ('+text.length+' packets).'}catch(e){fallback.style.display='block';status.textContent='408 Request Timeout. Clipboard permission blocked automatic copy.'}}
 catch(e){status.textContent='408 Request Timeout. Could not read note: '+e.message}
 finally{reload.disabled=false;reload.textContent='Reload'}};
 </script></body></html>
